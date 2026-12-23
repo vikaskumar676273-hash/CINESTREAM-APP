@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d24">
+  <meta name="description" content="CINESTREAM — discover independent movies, series and creator videos.">
+  <title>CINESTREAM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span><span>CINE<span>STREAM</span></span></a>
+  <nav><a href="#discover">Discover</a><a href="#categories">Categories</a><a href="#creator">Creator</a></nav>
+  <button class="ghost" id="installBtn" hidden>Install app</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">INDEPENDENT STORIES. BIG SCREEN ENERGY.</p>
+      <h1>Your next<br><em>great watch.</em></h1>
+      <p class="sub">Discover independent films, short films, documentaries and creator videos — all in one place.</p>
+      <div class="actions"><a class="primary" href="#discover">Explore videos</a><a class="secondary" href="#creator">Join as creator</a></div>
+    </div>
+    <div class="hero-art"><div class="orb"></div><div class="poster p1"><b>BEYOND<br>THE LIGHT</b><small>AN INDEPENDENT FILM</small></div><div class="poster p2"><b>UNKNOWN<br>ROADS</b><small>TRAVEL STORIES</small></div><div class="poster p3"><b>THE<br>MAKING</b><small>BEHIND THE SCENES</small></div></div>
+  </section>
+  <section class="section" id="discover">
+    <div class="section-head"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Discover</h2></div><input id="search" type="search" placeholder="Search videos..." aria-label="Search videos"></div>
+    <div class="chips" id="categories"><button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Movies">Movies</button><button class="chip" data-cat="Short Films">Short Films</button><button class="chip" data-cat="Documentary">Documentary</button><button class="chip" data-cat="Music">Music</button><button class="chip" data-cat="Education">Education</button><button class="chip" data-cat="Gaming">Gaming</button></div>
+    <div class="video-grid" id="videoGrid"></div>
+    <p class="empty" id="empty" hidden>No videos match your search yet.</p>
+  </section>
+  <section class="creator" id="creator">
+    <div><p class="eyebrow">FOR INDEPENDENT CREATORS</p><h2>Your work deserves<br>a wider audience.</h2><p>Submit your content for review. CINESTREAM's proposed partnership is non-exclusive, with a 70% creator / 30% CINESTREAM split of eligible net revenue, subject to a signed agreement.</p></div>
+    <form id="creatorForm">
+      <label>Your name<input name="name" required maxlength="80" placeholder="Creator name"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Content type<select name="type"><option>Movie</option><option>Short Film</option><option>Documentary</option><option>Music</option><option>Education</option><option>Gaming</option><option>Other</option></select></label>
+      <label>Video / portfolio link<input name="link" type="url" placeholder="https://..."></label>
+      <label class="check"><input type="checkbox" required> I confirm I own or control the rights to the content I submit.</label>
+      <button class="primary full" type="submit">Submit interest</button>
+      <p class="form-note" id="formNote">Demo form: submissions stay in this browser only. Connect a secure backend before public launch.</p>
+    </form>
+  </section>
+</main>
+<footer><span class="brand"><span class="brand-mark">C</span>CINESTREAM</span><span>Independent content, responsibly shared.</span><span>© <span id="year"></span> CINESTREAM</span></footer>
+<dialog id="videoDialog"><button class="close" id="closeDialog" aria-label="Close">×</button><div id="player"></div><h3 id="dialogTitle"></h3><p id="dialogDesc"></p></dialog>
+<script src="app.js"></script>
+</body></html>
